@@ -1,0 +1,22 @@
+models:
+    - name: stg_marketstack__stocks_eod_prices
+      description: The end of day data for the stocks. Table holds data only for one day - data is overwritten
+      columns:
+        - name: date
+          data_type: date
+          description: The date of the data
+        - name: name
+          data_type: string
+          description: The name of the company
+        - name: symbol
+          data_type: string
+          description: The ticker symbol of the stock
+        - name: close_price
+          data_type: number
+          description: The close price of the stock
+        - name: exchange_code
+          data_type: string
+          description: The code of the exchange
+        - name: price_currency
+          data_type: string
+          description: The currency of the price

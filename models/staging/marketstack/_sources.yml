@@ -1,0 +1,41 @@
+version: 2
+
+sources:
+  - name: marketstack
+    schema: raw__marketstack
+    tables:
+      - name: stocks_eod_prices
+        description: The end of day data for the stocks. Table holds data only for one day - data is overwritten
+        data_tests:
+          - dbt_utils.unique_combination_of_columns:
+              arguments:
+                combination_of_columns:
+                  - name
+                  - symbol
+        columns:
+          - name: date
+            data_type: date
+            description: The date of the data
+            data_tests:
+              - not_null
+          - name: name
+            data_type: string
+            description: The name of the company
+            data_tests:
+              - not_null
+          - name: symbol
+            data_type: string
+            description: The ticker symbol of the stock
+            data_tests:
+              - not_null
+          - name: close_price
+            data_type: number
+            description: The close price of the stock
+            data_tests:
+              - not_null
+          - name: exchange_code
+            data_type: string
+            description: The code of the exchange
+          - name: price_currency
+            data_type: string
+            description: The currency of the price
